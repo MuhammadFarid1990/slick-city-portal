@@ -5,183 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slick City Operations Portal</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --gold: #F5A623; --dark: #1A1A2E; --darkAlt: #16213E; --card: #1E2A45;
-  --text: #E8E8E8; --muted: #9BA4B5; --success: #4ADE80; --warning: #FBBF24;
-  --danger: #F87171; --bg: #0F1526; --inputBg: #162032; --border: #2A3A55;
-}
-body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-button { font-family: inherit; }
-input { font-family: inherit; }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#F5A623;--dark:#1A1A2E;--darkAlt:#16213E;--card:#1E2A45;--text:#E8E8E8;--muted:#9BA4B5;--success:#4ADE80;--warning:#FBBF24;--danger:#F87171;--bg:#0F1526;--inputBg:#162032;--border:#2A3A55}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button,input{font-family:inherit}
 
-/* Login */
-.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--bg), var(--dark), var(--darkAlt)); }
-.login-box { width: 100%; max-width: 400px; padding: 40px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
-.login-logo { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 16px; background: linear-gradient(135deg, var(--gold), #E8960C); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: var(--dark); }
-.login-title { font-size: 22px; font-weight: 700; text-align: center; }
-.login-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; margin-bottom: 32px; }
-.form-label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
-.form-input { width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--inputBg); color: var(--text); font-size: 14px; outline: none; margin-bottom: 16px; }
-.form-input:focus { border-color: var(--gold); }
-.login-btn { width: 100%; padding: 14px; border-radius: 10px; border: none; background: linear-gradient(135deg, var(--gold), #E8960C); color: var(--dark); font-size: 15px; font-weight: 700; cursor: pointer; }
-.login-btn:hover { opacity: 0.9; }
-.login-error { color: var(--danger); font-size: 13px; text-align: center; margin-bottom: 12px; }
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg),var(--dark),var(--darkAlt))}
+.login-box{width:100%;max-width:400px;padding:40px;border-radius:20px;background:var(--card);border:1px solid var(--border);box-shadow:0 25px 50px rgba(0,0,0,.4)}
+.login-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 16px;background:linear-gradient(135deg,var(--gold),#E8960C);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--dark)}
+.login-title{font-size:22px;font-weight:700;text-align:center}
+.login-sub{font-size:13px;color:var(--muted);text-align:center;margin-top:4px;margin-bottom:32px}
+.form-label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.form-input{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--border);background:var(--inputBg);color:var(--text);font-size:14px;outline:none;margin-bottom:16px}
+.form-input:focus{border-color:var(--gold)}
+.login-btn{width:100%;padding:14px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),#E8960C);color:var(--dark);font-size:15px;font-weight:700;cursor:pointer}
+.login-error{color:var(--danger);font-size:13px;text-align:center;margin-bottom:12px}
 
-/* App shell */
-.app { display: none; }
-.topbar { padding: 12px 24px; background: var(--dark); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-.topbar-brand { display: flex; align-items: center; gap: 12px; }
-.topbar-logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), #E8960C); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--dark); }
-.topbar-name { font-size: 15px; font-weight: 700; }
-.topbar-loc { font-size: 11px; color: var(--muted); }
-.topbar-user { display: flex; align-items: center; gap: 12px; }
-.topbar-username { font-size: 13px; color: var(--muted); }
-.signout-btn { padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+.app{display:none}
+.topbar{padding:12px 24px;background:var(--dark);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.topbar-brand{display:flex;align-items:center;gap:12px}
+.topbar-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#E8960C);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--dark)}
+.topbar-name{font-size:15px;font-weight:700}
+.topbar-loc{font-size:11px;color:var(--muted)}
+.signout-btn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:12px}
 
-/* Tabs */
-.tab-bar { display: flex; padding: 0 24px; background: var(--dark); border-bottom: 1px solid var(--border); overflow-x: auto; }
-.tab-btn { padding: 12px 20px; border: none; cursor: pointer; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; font-size: 13px; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
-.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
-.tab-btn:hover { color: var(--text); }
+.tab-bar{display:flex;padding:0 24px;background:var(--dark);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab-btn{padding:12px 20px;border:none;cursor:pointer;background:transparent;color:var(--muted);border-bottom:2px solid transparent;font-size:13px;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:6px}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:600}
+.tab-btn:hover{color:var(--text)}
 
-/* Content */
-.content { padding: 24px; max-width: 1200px; margin: 0 auto; }
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+.content{padding:24px;max-width:1200px;margin:0 auto}
+.tab-panel{display:none}.tab-panel.active{display:block}
 
-/* Cards & Metrics */
-.metrics { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-.metric { background: var(--card); border-radius: 12px; padding: 20px 24px; border: 1px solid var(--border); flex: 1 1 200px; min-width: 160px; }
-.metric-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-.metric-value { font-size: 28px; font-weight: 700; }
-.metric-sub { font-size: 12px; margin-top: 4px; }
-.metric-up { color: var(--success); }
-.metric-down { color: var(--danger); }
-.metric-neutral { color: var(--muted); }
+.metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.metric{background:var(--card);border-radius:12px;padding:20px 24px;border:1px solid var(--border);flex:1 1 200px;min-width:160px}
+.metric-label{font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.metric-value{font-size:28px;font-weight:700}
+.metric-sub{font-size:12px;margin-top:4px}
+.m-up{color:var(--success)}.m-down{color:var(--danger)}.m-n{color:var(--muted)}
 
-.card { background: var(--card); border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px; }
-.card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
-.card-title { font-size: 16px; font-weight: 600; }
-.card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.card-body { padding: 20px; }
+.card{background:var(--card);border-radius:12px;border:1px solid var(--border);margin-bottom:24px}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border)}
+.card-title{font-size:16px;font-weight:600}
+.card-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.card-body{padding:20px}
 
-/* Alerts */
-.alerts { margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
-.alert { padding: 12px 16px; border-radius: 10px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
-.alert-warning { background: #F59E0B18; border: 1px solid #F59E0B44; }
-.alert-info { background: #3B82F618; border: 1px solid #3B82F644; }
-.alert-success { background: #10B98118; border: 1px solid #10B98144; }
+.sub-tabs{display:flex;gap:6px;margin-bottom:20px}
+.sub-tab{padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;transition:all .2s}
+.sub-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600}
+.sub-tab:hover:not(.active){border-color:var(--gold);color:var(--text)}
 
-/* Table */
-.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.data-table th { padding: 10px 16px; text-align: left; color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
-.data-table td { padding: 10px 16px; border-bottom: 1px solid rgba(42,58,85,0.15); }
-.data-table tr.weekend { background: rgba(245,166,35,0.03); }
-.highlight-high { color: var(--warning); font-weight: 600; }
-.highlight-med { color: var(--gold); font-weight: 600; }
-.highlight-norm { color: var(--text); font-weight: 600; }
-.staff-detail { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.alerts{margin-bottom:24px;display:flex;flex-direction:column;gap:8px}
+.alert{padding:12px 16px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:10px}
+.alert-w{background:#F59E0B18;border:1px solid #F59E0B44}
+.alert-i{background:#3B82F618;border:1px solid #3B82F644}
+.alert-s{background:#10B98118;border:1px solid #10B98144}
 
-/* Source badge */
-.source-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; display: inline-block; }
-.source-industry { background: rgba(245,166,35,0.12); color: var(--gold); border: 1px solid rgba(245,166,35,0.3); }
-.source-mixed { background: rgba(74,222,128,0.12); color: var(--success); border: 1px solid rgba(74,222,128,0.3); }
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:10px 16px;text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 16px;border-bottom:1px solid rgba(42,58,85,.15)}
+.tbl tr.we{background:rgba(245,166,35,.03)}
+.h-hi{color:var(--warning);font-weight:600}.h-md{color:var(--gold);font-weight:600}.h-nm{font-weight:600}
+.staff-d{font-size:11px;color:var(--muted);margin-top:2px}
 
-/* Upload */
-.upload-zone { padding: 32px; border-radius: 10px; text-align: center; cursor: pointer; border: 2px dashed var(--border); transition: all 0.2s; }
-.upload-zone:hover, .upload-zone.dragover { border-color: var(--gold); background: rgba(245,166,35,0.04); }
-.upload-icon { font-size: 32px; margin-bottom: 8px; }
-.upload-text { font-size: 14px; }
-.upload-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
-.upload-success { padding: 16px; border-radius: 10px; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.2); display: flex; justify-content: space-between; align-items: center; }
-.upload-success-text { font-size: 14px; color: var(--success); font-weight: 600; }
-.upload-success-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.badge{font-size:11px;padding:4px 10px;border-radius:20px;display:inline-block}
+.badge-ind{background:rgba(245,166,35,.12);color:var(--gold);border:1px solid rgba(245,166,35,.3)}
+.badge-mix{background:rgba(74,222,128,.12);color:var(--success);border:1px solid rgba(74,222,128,.3)}
 
-/* Bars */
-.bar-chart { display: flex; align-items: flex-end; gap: 6px; padding: 0 4px; }
-.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.bar-val { font-size: 10px; color: var(--muted); }
-.bar-fill { width: 100%; max-width: 48px; border-radius: 4px 4px 0 0; min-height: 4px; }
-.bar-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.upload-zone{padding:32px;border-radius:10px;text-align:center;cursor:pointer;border:2px dashed var(--border);transition:all .2s}
+.upload-zone:hover{border-color:var(--gold);background:rgba(245,166,35,.04)}
 
-/* Segment bars */
-.seg-row { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
-.seg-name { width: 130px; font-size: 13px; font-weight: 500; flex-shrink: 0; }
-.seg-track { flex: 1; height: 28px; background: var(--inputBg); border-radius: 6px; overflow: hidden; }
-.seg-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; }
-.seg-pct { font-size: 12px; font-weight: 700; color: var(--dark); }
-.seg-desc { width: 260px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+.bar-chart{display:flex;align-items:flex-end;gap:6px;padding:0 4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 
-/* Expansion rank */
-.rank-badge { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
-.rank-1 { background: var(--gold); color: var(--dark); }
-.rank-2 { background: #94A3B8; color: var(--dark); }
-.rank-3 { background: #B87333; color: var(--dark); }
-.rank-other { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-.score-bar { display: flex; align-items: center; gap: 8px; }
-.score-track { width: 60px; height: 6px; border-radius: 3px; background: var(--border); }
-.score-fill { height: 100%; border-radius: 3px; }
+.seg-row{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.seg-name{width:130px;font-size:13px;font-weight:500;flex-shrink:0}
+.seg-track{flex:1;height:28px;background:var(--inputBg);border-radius:6px;overflow:hidden}
+.seg-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px}
+.seg-pct{font-size:12px;font-weight:700;color:var(--dark)}
+.seg-desc{width:260px;font-size:12px;color:var(--muted);flex-shrink:0}
 
-/* Finance benchmark rows */
-.bench-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 8px; background: var(--inputBg); margin-bottom: 8px; }
-.bench-label { font-size: 13px; }
-.bench-right { display: flex; gap: 16px; align-items: center; }
-.bench-yours { color: var(--gold); font-weight: 600; font-size: 13px; }
-.bench-industry { color: var(--muted); font-size: 12px; }
-.bench-status { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(74,222,128,0.12); color: var(--success); }
+.rank-badge{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.r1{background:var(--gold);color:var(--dark)}.r2{background:#94A3B8;color:var(--dark)}.r3{background:#B87333;color:var(--dark)}.ro{background:var(--card);color:var(--text);border:1px solid var(--border)}
 
-/* Sentiment */
-.sent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-.sent-item { padding: 8px 0; border-bottom: 1px solid rgba(42,58,85,0.15); font-size: 13px; display: flex; gap: 8px; }
-.sent-pos { color: var(--success); }
-.sent-neg { color: var(--danger); }
+.bench-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:8px;background:var(--inputBg);margin-bottom:8px}
+.bench-r{display:flex;gap:16px;align-items:center}
+.bench-s{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(74,222,128,.12);color:var(--success)}
 
-/* County cards */
-.county-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.county-card { padding: 16px; border-radius: 10px; background: var(--inputBg); }
-.county-name { font-size: 14px; font-weight: 600; }
-.county-detail { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.county-drive { font-size: 12px; color: var(--gold); }
+.sent-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.sent-item{padding:8px 0;border-bottom:1px solid rgba(42,58,85,.15);font-size:13px;display:flex;gap:8px}
 
-/* Chatbot */
-.chat-fab { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(135deg, var(--gold), #E8960C); color: var(--dark); font-size: 24px; font-weight: 700; box-shadow: 0 4px 20px rgba(245,166,35,0.4); z-index: 1000; display: flex; align-items: center; justify-content: center; }
-.chat-fab:hover { transform: scale(1.05); }
-.chat-window { position: fixed; bottom: 24px; right: 24px; width: 400px; height: 540px; border-radius: 16px; overflow: hidden; z-index: 1000; background: var(--dark); border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(0,0,0,0.5); display: none; flex-direction: column; }
-.chat-window.open { display: flex; }
-.chat-header { padding: 14px 16px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-.chat-title { font-size: 14px; font-weight: 600; }
-.chat-status { font-size: 11px; color: var(--success); }
-.chat-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 18px; }
-.chat-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
-.chat-msg-user { align-self: flex-end; background: var(--gold); color: var(--dark); border-bottom-right-radius: 4px; }
-.chat-msg-bot { align-self: flex-start; background: var(--card); color: var(--text); border-bottom-left-radius: 4px; }
-.chat-msg-thinking { align-self: flex-start; background: var(--card); color: var(--muted); font-size: 13px; padding: 10px 14px; border-radius: 12px; }
-.chat-quick { padding: 0 12px 8px; display: flex; flex-wrap: wrap; gap: 4px; }
-.chat-quick-btn { padding: 6px 10px; border-radius: 8px; font-size: 11px; background: var(--inputBg); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
-.chat-quick-btn:hover { border-color: var(--gold); color: var(--text); }
-.chat-input-wrap { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
-.chat-input { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--inputBg); color: var(--text); font-size: 13px; outline: none; }
-.chat-input:focus { border-color: var(--gold); }
-.chat-send { padding: 10px 16px; border-radius: 10px; border: none; background: var(--gold); color: var(--dark); font-weight: 600; cursor: pointer; font-size: 13px; }
+.county-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.county-card{padding:16px;border-radius:10px;background:var(--inputBg)}
 
-@media (max-width: 600px) {
-  .chat-window { width: calc(100% - 16px); right: 8px; bottom: 8px; height: 70vh; }
-  .seg-desc { display: none; }
-  .sent-grid { grid-template-columns: 1fr; }
-  .bench-right { flex-wrap: wrap; gap: 8px; }
-  .topbar { padding: 10px 16px; }
-  .content { padding: 16px; }
-  .tab-bar { padding: 0 12px; }
-  .metric { min-width: 140px; padding: 16px; }
-  .metric-value { font-size: 22px; }
+/* Tomorrow detail */
+.tomorrow-card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:32px;text-align:center;margin-bottom:24px}
+.tomorrow-day{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.tomorrow-visitors{font-size:64px;font-weight:800;color:var(--gold);margin:8px 0}
+.tomorrow-visitors-label{font-size:14px;color:var(--muted)}
+.tomorrow-weather{font-size:16px;margin:16px 0;color:var(--text)}
+.tomorrow-note{font-size:13px;color:var(--warning);margin-top:8px}
+.tomorrow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.tomorrow-role{background:var(--inputBg);border-radius:10px;padding:16px;text-align:center}
+.tomorrow-role-count{font-size:28px;font-weight:700;color:var(--text)}
+.tomorrow-role-name{font-size:12px;color:var(--muted);margin-top:4px}
+.tomorrow-hours{margin-top:24px;text-align:left}
+.tomorrow-hour-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.tomorrow-hour-label{width:100px;font-size:13px;color:var(--muted);flex-shrink:0}
+.tomorrow-hour-bar{flex:1;height:24px;background:var(--inputBg);border-radius:6px;overflow:hidden;position:relative}
+.tomorrow-hour-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px}
+.tomorrow-hour-val{font-size:11px;font-weight:600;color:var(--dark)}
+
+/* Chat */
+.chat-fab{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--gold),#E8960C);color:var(--dark);font-size:24px;box-shadow:0 4px 20px rgba(245,166,35,.4);z-index:1000;display:flex;align-items:center;justify-content:center}
+.chat-win{position:fixed;bottom:24px;right:24px;width:420px;height:580px;border-radius:16px;overflow:hidden;z-index:1000;background:var(--dark);border:1px solid var(--border);box-shadow:0 8px 40px rgba(0,0,0,.5);display:none;flex-direction:column}
+.chat-win.open{display:flex}
+.chat-hdr{padding:14px 16px;background:var(--card);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
+.chat-u{align-self:flex-end;background:var(--gold);color:var(--dark);border-bottom-right-radius:4px}
+.chat-b{align-self:flex-start;background:var(--card);color:var(--text);border-bottom-left-radius:4px}
+.chat-thinking{align-self:flex-start;background:var(--card);color:var(--muted);padding:10px 14px;border-radius:12px;font-size:13px}
+.chat-thinking .dots{display:inline-block;animation:blink 1.4s infinite}
+@keyframes blink{0%,20%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+.chat-thinking .dots span{animation-delay:var(--d)}
+.chat-followups{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-self:flex-start;max-width:85%}
+.chat-fu-btn{padding:5px 10px;border-radius:8px;font-size:11px;background:var(--inputBg);border:1px solid var(--border);color:var(--gold);cursor:pointer;text-align:left;line-height:1.3}
+.chat-fu-btn:hover{border-color:var(--gold);background:rgba(245,166,35,.08)}
+.chat-input-wrap{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px}
+.chat-input{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--inputBg);color:var(--text);font-size:13px;outline:none}
+.chat-input:focus{border-color:var(--gold)}
+.chat-send{padding:10px 16px;border-radius:10px;border:none;background:var(--gold);color:var(--dark);font-weight:600;cursor:pointer;font-size:13px}
+.chat-send:disabled{opacity:.5;cursor:not-allowed}
+
+@media(max-width:600px){
+.chat-win{width:calc(100% - 16px);right:8px;bottom:8px;height:70vh}
+.seg-desc{display:none}.sent-grid{grid-template-columns:1fr}
+.topbar{padding:10px 16px}.content{padding:16px}.tab-bar{padding:0 12px}
+.metric{min-width:140px;padding:16px}.metric-value{font-size:22px}
+.tomorrow-visitors{font-size:48px}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-box">
     <div class="login-logo">SC</div>
@@ -199,643 +166,313 @@ input { font-family: inherit; }
   </div>
 </div>
 
-<!-- APP -->
 <div id="app" class="app">
-  <!-- Top bar -->
   <div class="topbar">
-    <div class="topbar-brand">
-      <div class="topbar-logo">SC</div>
-      <div><div class="topbar-name">Slick City Operations</div><div class="topbar-loc">South Cobb — Austell, GA</div></div>
-    </div>
-    <div class="topbar-user">
-      <span class="topbar-username" id="displayUser"></span>
-      <button class="signout-btn" onclick="doLogout()">Sign Out</button>
-    </div>
+    <div class="topbar-brand"><div class="topbar-logo">SC</div><div><div class="topbar-name">Slick City Operations</div><div class="topbar-loc">South Cobb — Austell, GA</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--muted)" id="displayUser"></span><button class="signout-btn" onclick="doLogout()">Sign Out</button></div>
   </div>
-
-  <!-- Tab bar -->
   <div class="tab-bar">
-    <button class="tab-btn active" data-tab="0" onclick="switchTab(0)">📊 Demand & Staffing</button>
-    <button class="tab-btn" data-tab="1" onclick="switchTab(1)">🗺️ Market Expansion</button>
-    <button class="tab-btn" data-tab="2" onclick="switchTab(2)">💰 Finance</button>
-    <button class="tab-btn" data-tab="3" onclick="switchTab(3)">👥 Customers</button>
-    <button class="tab-btn" data-tab="4" onclick="switchTab(4)">⭐ Reputation</button>
+    <button class="tab-btn active" onclick="switchTab(0)">📊 Demand & Staffing</button>
+    <button class="tab-btn" onclick="switchTab(1)">🗺️ Market Expansion</button>
+    <button class="tab-btn" onclick="switchTab(2)">💰 Finance</button>
+    <button class="tab-btn" onclick="switchTab(3)">👥 Customers</button>
+    <button class="tab-btn" onclick="switchTab(4)">⭐ Reputation</button>
   </div>
-
-  <!-- Content -->
   <div class="content">
 
-    <!-- TAB 0: DEMAND & STAFFING -->
+    <!-- TAB 0 -->
     <div class="tab-panel active" id="tab0">
       <div class="alerts">
-        <div class="alert alert-warning">⚠️ Thunderstorms forecasted Saturday — expect 40% higher than normal traffic</div>
-        <div class="alert alert-info">📅 Cobb County summer break started June 2 — peak season is active</div>
-        <div class="alert alert-success">📈 Google search interest for "Slick City" up 18% this month</div>
+        <div class="alert alert-w">⚠️ Thunderstorms forecasted Saturday — expect 40% higher than normal traffic</div>
+        <div class="alert alert-i">📅 Cobb County summer break started June 2 — peak season is active</div>
+        <div class="alert alert-s">📈 Google search interest for "Slick City" up 18% this month</div>
       </div>
-
-      <div class="metrics">
-        <div class="metric"><div class="metric-label">This Saturday</div><div class="metric-value" style="color:var(--gold)">680 visitors</div><div class="metric-sub metric-neutral">You need 19 staff</div></div>
-        <div class="metric"><div class="metric-label">Next 7 Days</div><div class="metric-value">3,210</div><div class="metric-sub metric-up">+22% vs last week</div></div>
-        <div class="metric"><div class="metric-label">Peak Day</div><div class="metric-value" style="color:var(--warning)">Sat 6/14</div><div class="metric-sub metric-neutral">Rain = indoor rush</div></div>
+      <div class="metrics" id="demandMetrics"></div>
+      <div class="sub-tabs">
+        <button class="sub-tab" onclick="setView('tomorrow')">Tomorrow</button>
+        <button class="sub-tab active" onclick="setView('7day')">7-Day Forecast</button>
+        <button class="sub-tab" onclick="setView('14day')">14-Day Forecast</button>
       </div>
-
-      <div class="card">
-        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
-          <div class="card-title">14-Day Forecast</div>
-          <span class="source-badge source-industry" id="sourceBadge">Based on industry benchmarks</span>
-        </div>
-        <div style="overflow-x:auto">
-          <table class="data-table" id="forecastTable"></table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="card-title" style="margin-bottom:4px">Upload ROLLER Data</div>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Drop a CSV export here to sharpen the forecast with your actual attendance data. The more history you upload, the more accurate predictions become.</div>
-          <div id="uploadArea">
-            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
-              <input type="file" id="fileInput" accept=".csv,.xlsx" style="display:none" onchange="handleUpload()">
-              <div class="upload-icon">📁</div>
-              <div class="upload-text">Drop CSV file here or click to browse</div>
-              <div class="upload-hint">Accepts attendance, bookings, and party reports from ROLLER</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="forecastArea"></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title" style="margin-bottom:4px">Upload ROLLER Data</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Drop a CSV export here to sharpen the forecast with your actual attendance data.</div>
+        <div id="uploadArea"></div>
+      </div></div>
     </div>
 
-    <!-- TAB 1: MARKET EXPANSION -->
+    <!-- TAB 1 -->
     <div class="tab-panel" id="tab1">
       <div class="metrics">
-        <div class="metric"><div class="metric-label">Top Market</div><div class="metric-value" style="color:var(--gold)">Frisco, TX</div><div class="metric-sub metric-neutral">Score: 94/100</div></div>
-        <div class="metric"><div class="metric-label">Markets Analyzed</div><div class="metric-value">127</div><div class="metric-sub metric-neutral">Across 22 states</div></div>
-        <div class="metric"><div class="metric-label">Avg Opportunity Score</div><div class="metric-value">71</div><div class="metric-sub metric-up">Top 5 all above 83</div></div>
+        <div class="metric"><div class="metric-label">Top Market</div><div class="metric-value" style="color:var(--gold)">Frisco, TX</div><div class="metric-sub m-n">Score: 94/100</div></div>
+        <div class="metric"><div class="metric-label">Markets Analyzed</div><div class="metric-value">127</div><div class="metric-sub m-n">Across 22 states</div></div>
+        <div class="metric"><div class="metric-label">Avg Opportunity Score</div><div class="metric-value">71</div><div class="metric-sub m-up">Top 5 all above 83</div></div>
       </div>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Top Expansion Markets — Ranked by Opportunity Score</div>
-          <div class="card-sub">Based on family demographics, income, competitor density, and population growth</div>
-        </div>
-        <div style="overflow-x:auto"><table class="data-table" id="expansionTable"></table></div>
-      </div>
+      <div class="card"><div class="card-header"><div class="card-title">Top Expansion Markets</div><div class="card-sub">Based on family demographics, income, competitor density, and population growth</div></div><div style="overflow-x:auto"><table class="tbl" id="expTable"></table></div></div>
     </div>
 
-    <!-- TAB 2: FINANCE -->
+    <!-- TAB 2 -->
     <div class="tab-panel" id="tab2">
       <div class="metrics">
-        <div class="metric"><div class="metric-label">This Month Revenue</div><div class="metric-value" style="color:var(--success)">$287K</div><div class="metric-sub metric-up">+17.3% vs last month</div></div>
-        <div class="metric"><div class="metric-label">Labor Cost</div><div class="metric-value">$89K</div><div class="metric-sub metric-neutral">31.0% of revenue</div></div>
-        <div class="metric"><div class="metric-label">Revenue per Visitor</div><div class="metric-value" style="color:var(--gold)">$28.50</div><div class="metric-sub metric-neutral">Across all channels</div></div>
-        <div class="metric"><div class="metric-label">Refunds</div><div class="metric-value">$3,200</div><div class="metric-sub metric-down">1.1% of revenue</div></div>
+        <div class="metric"><div class="metric-label">This Month Revenue</div><div class="metric-value" style="color:var(--success)">$287K</div><div class="metric-sub m-up">+17.3% vs last month</div></div>
+        <div class="metric"><div class="metric-label">Labor Cost</div><div class="metric-value">$89K</div><div class="metric-sub m-n">31.0% of revenue</div></div>
+        <div class="metric"><div class="metric-label">Revenue per Visitor</div><div class="metric-value" style="color:var(--gold)">$28.50</div><div class="metric-sub m-n">Across all channels</div></div>
+        <div class="metric"><div class="metric-label">Refunds</div><div class="metric-value">$3,200</div><div class="metric-sub m-down">1.1% of revenue</div></div>
       </div>
-      <div class="card">
-        <div class="card-body">
-          <div class="card-title" style="margin-bottom:16px">Monthly Revenue Trend</div>
-          <div class="bar-chart" id="revenueChart" style="height:200px"></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <div class="card-title" style="margin-bottom:4px">Cost Insights</div>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Based on industry benchmarks (IAAPA, BLS Metro Atlanta)</div>
-          <div id="benchmarks"></div>
-        </div>
-      </div>
+      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:16px">Monthly Revenue Trend</div><div id="revChart" class="bar-chart" style="height:200px"></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:4px">Cost Insights</div><div style="font-size:13px;color:var(--muted);margin-bottom:16px">Based on industry benchmarks (IAAPA, BLS Metro Atlanta)</div><div id="benchmarks"></div></div></div>
     </div>
 
-    <!-- TAB 3: CUSTOMERS -->
+    <!-- TAB 3 -->
     <div class="tab-panel" id="tab3">
       <div class="metrics">
-        <div class="metric"><div class="metric-label">Top Segment</div><div class="metric-value" style="color:var(--gold)">Weekend Families</div><div class="metric-sub metric-neutral">42% of all visitors</div></div>
-        <div class="metric"><div class="metric-label">Drive Radius</div><div class="metric-value">18 mi avg</div><div class="metric-sub metric-neutral">80% within 25 miles</div></div>
-        <div class="metric"><div class="metric-label">Families w/ Kids Nearby</div><div class="metric-value" style="color:var(--success)">148K</div><div class="metric-sub metric-neutral">Cobb + surrounding counties</div></div>
+        <div class="metric"><div class="metric-label">Top Segment</div><div class="metric-value" style="color:var(--gold)">Weekend Families</div><div class="metric-sub m-n">42% of all visitors</div></div>
+        <div class="metric"><div class="metric-label">Drive Radius</div><div class="metric-value">18 mi avg</div><div class="metric-sub m-n">80% within 25 miles</div></div>
+        <div class="metric"><div class="metric-label">Families w/ Kids Nearby</div><div class="metric-value" style="color:var(--success)">148K</div><div class="metric-sub m-n">Cobb + surrounding counties</div></div>
       </div>
-      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:16px">Visitor Segments</div><div id="segmentBars"></div></div></div>
-      <div class="card">
-        <div class="card-body">
-          <div class="card-title" style="margin-bottom:4px">Geographic Reach — Austell, GA</div>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:16px">Based on US Census ACS 5-Year data for surrounding counties</div>
-          <div class="county-grid" id="countyGrid"></div>
-        </div>
-      </div>
+      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:16px">Visitor Segments</div><div id="segBars"></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:4px">Geographic Reach — Austell, GA</div><div style="font-size:13px;color:var(--muted);margin-bottom:16px">US Census ACS 5-Year data</div><div class="county-grid" id="counties"></div></div></div>
     </div>
 
-    <!-- TAB 4: REPUTATION -->
+    <!-- TAB 4 -->
     <div class="tab-panel" id="tab4">
       <div class="metrics">
-        <div class="metric"><div class="metric-label">Average Rating</div><div class="metric-value" style="color:var(--gold)">4.3 ★</div><div class="metric-sub metric-up">Trending up this month</div></div>
-        <div class="metric"><div class="metric-label">Total Reviews</div><div class="metric-value">1,847</div><div class="metric-sub metric-neutral">Google + Yelp combined</div></div>
-        <div class="metric"><div class="metric-label">Positive Sentiment</div><div class="metric-value" style="color:var(--success)">72%</div><div class="metric-sub metric-neutral">10% negative</div></div>
+        <div class="metric"><div class="metric-label">Average Rating</div><div class="metric-value" style="color:var(--gold)">4.3 ★</div><div class="metric-sub m-up">Trending up this month</div></div>
+        <div class="metric"><div class="metric-label">Total Reviews</div><div class="metric-value">1,847</div><div class="metric-sub m-n">Google + Yelp combined</div></div>
+        <div class="metric"><div class="metric-label">Positive Sentiment</div><div class="metric-value" style="color:var(--success)">72%</div><div class="metric-sub m-n">10% negative</div></div>
       </div>
-      <div class="sent-grid">
-        <div class="card"><div class="card-body"><div style="font-size:14px;font-weight:600;color:var(--success);margin-bottom:12px">What People Love</div><div id="posReviews"></div></div></div>
-        <div class="card"><div class="card-body"><div style="font-size:14px;font-weight:600;color:var(--danger);margin-bottom:12px">Top Complaints</div><div id="negReviews"></div></div></div>
-      </div>
-      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:16px">Weekly Rating Trend</div><div class="bar-chart" id="ratingChart" style="height:160px"></div></div></div>
+      <div class="sent-grid"><div class="card"><div class="card-body"><div style="font-size:14px;font-weight:600;color:var(--success);margin-bottom:12px">What People Love</div><div id="posRev"></div></div></div><div class="card"><div class="card-body"><div style="font-size:14px;font-weight:600;color:var(--danger);margin-bottom:12px">Top Complaints</div><div id="negRev"></div></div></div></div>
+      <div class="card"><div class="card-body"><div class="card-title" style="margin-bottom:16px">Weekly Rating Trend</div><div id="ratChart" class="bar-chart" style="height:160px"></div></div></div>
     </div>
 
   </div>
 </div>
 
-<!-- CHATBOT -->
 <button class="chat-fab" id="chatFab" onclick="toggleChat()" style="display:none">💬</button>
-<div class="chat-window" id="chatWindow">
-  <div class="chat-header">
-    <div><div class="chat-title">Slick City AI</div><div class="chat-status" id="chatTabStatus">Online</div></div>
-    <button class="chat-close" onclick="toggleChat()">✕</button>
+<div class="chat-win" id="chatWin">
+  <div class="chat-hdr">
+    <div><div style="font-size:14px;font-weight:600">Slick City AI</div><div style="font-size:11px;color:var(--success)" id="chatStatus">Online</div></div>
+    <button onclick="toggleChat()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px">✕</button>
   </div>
-  <div class="chat-messages" id="chatMessages"></div>
-  <div class="chat-quick" id="chatQuick">
-    <button class="chat-quick-btn" onclick="askQuick(this)">Do I need extra people Saturday?</button>
-    <button class="chat-quick-btn" onclick="askQuick(this)">What's this month's revenue?</button>
-    <button class="chat-quick-btn" onclick="askQuick(this)">Why are reviews trending up?</button>
-  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
   <div class="chat-input-wrap">
-    <input class="chat-input" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()">
-    <button class="chat-send" onclick="sendChat()">Send</button>
+    <input class="chat-input" id="chatIn" placeholder="Ask anything about operations..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" id="chatSendBtn" onclick="sendChat()">Send</button>
   </div>
 </div>
 
 <script>
-// ==================== DATA ====================
-const FORECAST = [
-  { day:"Wed 6/11", weather:"Partly Cloudy 88°F", visitors:310, staff:9, note:"" },
-  { day:"Thu 6/12", weather:"Sunny 92°F", visitors:380, staff:11, note:"Hot day boost" },
-  { day:"Fri 6/13", weather:"Sunny 94°F", visitors:520, staff:15, note:"Weekend starts" },
-  { day:"Sat 6/14", weather:"Thunderstorms 85°F", visitors:680, staff:19, note:"Rain = indoor rush" },
-  { day:"Sun 6/15", weather:"Scattered Showers 83°F", visitors:610, staff:17, note:"Rain continues" },
-  { day:"Mon 6/16", weather:"Sunny 90°F", visitors:270, staff:8, note:"" },
-  { day:"Tue 6/17", weather:"Sunny 91°F", visitors:240, staff:7, note:"" },
-  { day:"Wed 6/18", weather:"Cloudy 86°F", visitors:290, staff:9, note:"" },
-  { day:"Thu 6/19", weather:"Sunny 93°F", visitors:350, staff:10, note:"Juneteenth" },
-  { day:"Fri 6/20", weather:"Sunny 91°F", visitors:540, staff:15, note:"Weekend starts" },
-  { day:"Sat 6/21", weather:"Partly Cloudy 89°F", visitors:620, staff:18, note:"Summer solstice" },
-  { day:"Sun 6/22", weather:"Sunny 90°F", visitors:560, staff:16, note:"" },
-  { day:"Mon 6/23", weather:"Sunny 92°F", visitors:340, staff:10, note:"Summer camps start" },
-  { day:"Tue 6/24", weather:"Thunderstorms 84°F", visitors:410, staff:12, note:"Rain + summer camps" },
+const FC=[
+  {day:"Wed 6/11",weather:"Partly Cloudy 88°F",visitors:310,staff:9,note:""},
+  {day:"Thu 6/12",weather:"Sunny 92°F",visitors:380,staff:11,note:"Hot day boost"},
+  {day:"Fri 6/13",weather:"Sunny 94°F",visitors:520,staff:15,note:"Weekend starts"},
+  {day:"Sat 6/14",weather:"Thunderstorms 85°F",visitors:680,staff:19,note:"Rain = indoor rush"},
+  {day:"Sun 6/15",weather:"Scattered Showers 83°F",visitors:610,staff:17,note:"Rain continues"},
+  {day:"Mon 6/16",weather:"Sunny 90°F",visitors:270,staff:8,note:""},
+  {day:"Tue 6/17",weather:"Sunny 91°F",visitors:240,staff:7,note:""},
+  {day:"Wed 6/18",weather:"Cloudy 86°F",visitors:290,staff:9,note:""},
+  {day:"Thu 6/19",weather:"Sunny 93°F",visitors:350,staff:10,note:"Juneteenth"},
+  {day:"Fri 6/20",weather:"Sunny 91°F",visitors:540,staff:15,note:"Weekend starts"},
+  {day:"Sat 6/21",weather:"Partly Cloudy 89°F",visitors:620,staff:18,note:"Summer solstice"},
+  {day:"Sun 6/22",weather:"Sunny 90°F",visitors:560,staff:16,note:""},
+  {day:"Mon 6/23",weather:"Sunny 92°F",visitors:340,staff:10,note:"Summer camps start"},
+  {day:"Tue 6/24",weather:"Thunderstorms 84°F",visitors:410,staff:12,note:"Rain + summer camps"}
 ];
-
-const ROLES = [{role:"Front Desk",ratio:40},{role:"Court Monitors",ratio:25},{role:"Cafe Staff",ratio:50},{role:"Floor Lead",ratio:80}];
-
-const EXPANSION = [
-  {rank:1,city:"Frisco, TX",score:94,pop:"228K",families:"38%",income:"$128K",competitors:2,notes:"Fast-growing, young family hub, low competition"},
-  {rank:2,city:"Johns Creek, GA",score:91,pop:"84K",families:"41%",income:"$132K",competitors:1,notes:"Affluent families, minimal indoor entertainment"},
-  {rank:3,city:"Gilbert, AZ",score:88,pop:"280K",families:"36%",income:"$98K",competitors:3,notes:"Extreme heat drives indoor demand May-Sep"},
-  {rank:4,city:"Murfreesboro, TN",score:85,pop:"165K",families:"33%",income:"$72K",competitors:1,notes:"Growing suburb, low cost of entry"},
-  {rank:5,city:"Round Rock, TX",score:83,pop:"135K",families:"35%",income:"$95K",competitors:2,notes:"Austin overflow, strong family demo"},
+const ROLES=[{r:"Front Desk",ratio:40},{r:"Court Monitors",ratio:25},{r:"Cafe Staff",ratio:50},{r:"Floor Lead",ratio:80}];
+const EXP=[
+  {rank:1,city:"Frisco, TX",score:94,pop:"228K",fam:"38%",inc:"$128K",comp:2,notes:"Fast-growing, young family hub"},
+  {rank:2,city:"Johns Creek, GA",score:91,pop:"84K",fam:"41%",inc:"$132K",comp:1,notes:"Affluent, minimal indoor entertainment"},
+  {rank:3,city:"Gilbert, AZ",score:88,pop:"280K",fam:"36%",inc:"$98K",comp:3,notes:"Extreme heat drives indoor demand"},
+  {rank:4,city:"Murfreesboro, TN",score:85,pop:"165K",fam:"33%",inc:"$72K",comp:1,notes:"Growing suburb, low cost of entry"},
+  {rank:5,city:"Round Rock, TX",score:83,pop:"135K",fam:"35%",inc:"$95K",comp:2,notes:"Austin overflow market"}
 ];
+const REV=[{m:"Jan",v:185000},{m:"Feb",v:198000},{m:"Mar",v:232000},{m:"Apr",v:258000},{m:"May",v:245100},{m:"Jun",v:287400}];
+const BENCH=[{l:"Labor Cost % of Revenue",y:"31.0%",b:"28-32%"},{l:"Avg Hourly Wage (Atlanta)",y:"$14.50",b:"$13.80-$15.20"},{l:"Revenue per Employee Hour",y:"$42",b:"$38-$48"},{l:"Refund Rate",y:"1.1%",b:"0.5-1.5%"}];
+const SEGS=[{n:"Weekend Families",p:42,d:"Parents with kids 4-12, within 20mi, Saturday peak",c:"#F5A623"},{n:"Birthday Parties",p:23,d:"Pre-booked groups of 10-25, Sat/Sun heavy",c:"#4ADE80"},{n:"Weekday Walk-ins",p:18,d:"Teens, couples, Tue-Thu",c:"#60A5FA"},{n:"Camp Groups",p:12,d:"Summer/spring organized groups, weekday AM",c:"#C084FC"},{n:"Corporate Events",p:5,d:"Team building, Friday afternoons",c:"#F87171"}];
+const CNTY=[{n:"Cobb County",p:"766K",f:"28%",d:"5-15 mi"},{n:"Douglas County",p:"148K",f:"31%",d:"8-20 mi"},{n:"Fulton County",p:"1.07M",f:"24%",d:"10-25 mi"},{n:"Paulding County",p:"175K",f:"33%",d:"15-30 mi"}];
+const RPOS=["Fun slides","Clean facility","Great for kids","Friendly staff"];
+const RNEG=["Wait times on weekends","Food prices","Parking limited","AC too cold"];
+const RWKLY=[{w:"May 12",v:4.1},{w:"May 19",v:4.2},{w:"May 26",v:4.4},{w:"Jun 2",v:4.3},{w:"Jun 9",v:4.5}];
 
-const REVENUE = [{m:"Jan",v:185000},{m:"Feb",v:198000},{m:"Mar",v:232000},{m:"Apr",v:258000},{m:"May",v:245100},{m:"Jun",v:287400}];
+let activeTab=0,currentView='7day',uploaded=false;
+const tabNames=["Demand & Staffing","Market Expansion","Finance","Customers","Reputation"];
+let chatHistory=[];
 
-const BENCHMARKS = [
-  {label:"Labor Cost % of Revenue",yours:"31.0%",bench:"28-32%"},
-  {label:"Avg Hourly Wage (Amusement, Atlanta)",yours:"$14.50",bench:"$13.80-$15.20"},
-  {label:"Revenue per Employee Hour",yours:"$42",bench:"$38-$48"},
-  {label:"Refund Rate",yours:"1.1%",bench:"0.5-1.5%"},
-];
+// LOGIN
+function togglePass(){const p=$('loginPass'),t=$('passToggle');if(p.type==='password'){p.type='text';t.textContent='Hide'}else{p.type='password';t.textContent='Show'}}
+function doLogin(){const u=$('loginUser').value.trim(),p=$('loginPass').value;if(u==='Chase Nelson'&&p==='slickcitySBGA'){$('loginScreen').style.display='none';$('app').style.display='block';$('chatFab').style.display='flex';$('displayUser').textContent=u;buildAll();initChat()}else{$('loginError').textContent='Invalid username or password';$('loginError').style.display='block'}}
+function doLogout(){$('app').style.display='none';$('chatFab').style.display='none';$('chatWin').classList.remove('open');$('loginScreen').style.display='flex';$('loginPass').value='';$('loginError').style.display='none';chatHistory=[]}
+function $(id){return document.getElementById(id)}
 
-const SEGMENTS = [
-  {name:"Weekend Families",pct:42,desc:"Parents with kids 4-12, within 20mi, Saturday peak",color:"#F5A623"},
-  {name:"Birthday Parties",pct:23,desc:"Pre-booked groups of 10-25, heavy on Sat/Sun",color:"#4ADE80"},
-  {name:"Weekday Walk-ins",pct:18,desc:"Teens, college students, couples, Tue-Thu",color:"#60A5FA"},
-  {name:"Camp Groups",pct:12,desc:"Summer/spring break organized groups, weekday AM",color:"#C084FC"},
-  {name:"Corporate Events",pct:5,desc:"Team building, Friday afternoons, pre-booked",color:"#F87171"},
-];
+// TABS
+function switchTab(i){activeTab=i;document.querySelectorAll('.tab-btn').forEach((b,idx)=>b.classList.toggle('active',idx===i));document.querySelectorAll('.tab-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i));$('chatStatus').textContent='Online — viewing '+tabNames[i]}
 
-const COUNTIES = [
-  {county:"Cobb County",pop:"766K",families:"28%",distance:"5-15 mi"},
-  {county:"Douglas County",pop:"148K",families:"31%",distance:"8-20 mi"},
-  {county:"Fulton County",pop:"1.07M",families:"24%",distance:"10-25 mi"},
-  {county:"Paulding County",pop:"175K",families:"33%",distance:"15-30 mi"},
-];
+// FORECAST VIEWS
+function setView(v){currentView=v;document.querySelectorAll('.sub-tab').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(v==='tomorrow'?'tomorrow':v==='7day'?'7-day':'14-day')));buildForecast()}
 
-const REVIEWS_POS = ["Fun slides","Clean facility","Great for kids","Friendly staff"];
-const REVIEWS_NEG = ["Wait times on weekends","Food prices","Parking limited","AC too cold"];
-const RATING_WEEKLY = [{w:"May 12",v:4.1},{w:"May 19",v:4.2},{w:"May 26",v:4.4},{w:"Jun 2",v:4.3},{w:"Jun 9",v:4.5}];
+function staffB(vis){return ROLES.map(r=>Math.max(1,Math.round(vis/r.ratio))+' '+r.r).join(' · ')}
+function roleCount(vis,ratio){return Math.max(1,Math.round(vis/ratio))}
 
-let uploaded = false;
-let activeTab = 0;
-const tabNames = ["Demand & Staffing","Market Expansion","Finance","Customers","Reputation"];
+function buildForecast(){
+  const area=$('forecastArea');
+  let data;
+  if(currentView==='tomorrow'){data=FC.slice(0,1);buildTomorrow(data[0]);return}
+  else if(currentView==='7day') data=FC.slice(0,7);
+  else data=FC;
 
-// ==================== LOGIN ====================
-function togglePass() {
-  const p = document.getElementById('loginPass');
-  const t = document.getElementById('passToggle');
-  if (p.type === 'password') { p.type = 'text'; t.textContent = 'Hide'; }
-  else { p.type = 'password'; t.textContent = 'Show'; }
-}
+  const title=currentView==='7day'?'7-Day Forecast':'14-Day Forecast';
+  const badgeCls=uploaded?'badge-mix':'badge-ind';
+  const badgeTxt=uploaded?'Based on your data + industry':'Based on industry benchmarks';
 
-function doLogin() {
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  if (u === 'Chase Nelson' && p === 'slickcitySBGA') {
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    document.getElementById('chatFab').style.display = 'flex';
-    document.getElementById('displayUser').textContent = u;
-    buildAll();
-    addBotMessage("Hey Chase. Ask me anything about staffing, forecasts, reviews, expansion — whatever you need. I pull from real data to answer.");
-  } else {
-    const e = document.getElementById('loginError');
-    e.textContent = 'Invalid username or password'; e.style.display = 'block';
-  }
-}
-
-function doLogout() {
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('chatFab').style.display = 'none';
-  document.getElementById('chatWindow').classList.remove('open');
-  document.getElementById('loginScreen').style.display = 'flex';
-  document.getElementById('loginPass').value = '';
-  document.getElementById('loginError').style.display = 'none';
-}
-
-// ==================== TABS ====================
-function switchTab(i) {
-  activeTab = i;
-  document.querySelectorAll('.tab-btn').forEach((b,idx) => b.classList.toggle('active', idx===i));
-  document.querySelectorAll('.tab-panel').forEach((p,idx) => p.classList.toggle('active', idx===i));
-  document.getElementById('chatTabStatus').textContent = 'Online — viewing ' + tabNames[i];
-}
-
-// ==================== BUILD UI ====================
-function buildAll() {
-  buildForecastTable();
-  buildExpansionTable();
-  buildRevenueChart();
-  buildBenchmarks();
-  buildSegments();
-  buildCounties();
-  buildReviews();
-  buildRatingChart();
-  setupUpload();
-}
-
-function staffBreakdown(visitors) {
-  return ROLES.map(r => Math.max(1, Math.round(visitors / r.ratio)) + ' ' + r.role).join(' · ');
-}
-
-function buildForecastTable() {
-  const t = document.getElementById('forecastTable');
-  let html = '<thead><tr>';
-  ['Day','Weather','Expected Visitors','Staff Needed','Notes'].forEach(h => html += `<th>${h}</th>`);
-  html += '</tr></thead><tbody>';
-  FORECAST.forEach(r => {
-    const isWE = r.day.startsWith('Sat') || r.day.startsWith('Sun') || r.day.startsWith('Fri');
-    const cls = r.visitors > 500 ? 'highlight-high' : r.visitors > 350 ? 'highlight-med' : 'highlight-norm';
-    html += `<tr class="${isWE?'weekend':''}">
-      <td style="font-weight:${isWE?600:400}">${r.day}</td>
-      <td style="color:var(--muted)">${r.weather}</td>
-      <td><span class="${cls}">${r.visitors}</span></td>
-      <td><div><strong>${r.staff} total</strong></div><div class="staff-detail">${staffBreakdown(r.visitors)}</div></td>
-      <td style="color:var(--muted)">${r.note||'—'}</td></tr>`;
+  let html=`<div class="card"><div class="card-header" style="display:flex;justify-content:space-between;align-items:center"><div class="card-title">${title}</div><span class="badge ${badgeCls}">${badgeTxt}</span></div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Day</th><th>Weather</th><th>Expected Visitors</th><th>Staff Needed</th><th>Notes</th></tr></thead><tbody>`;
+  data.forEach(r=>{
+    const isWE=r.day.startsWith('Sat')||r.day.startsWith('Sun')||r.day.startsWith('Fri');
+    const cls=r.visitors>500?'h-hi':r.visitors>350?'h-md':'h-nm';
+    html+=`<tr class="${isWE?'we':''}"><td style="font-weight:${isWE?600:400}">${r.day}</td><td style="color:var(--muted)">${r.weather}</td><td><span class="${cls}">${r.visitors}</span></td><td><div><strong>${r.staff} total</strong></div><div class="staff-d">${staffB(r.visitors)}</div></td><td style="color:var(--muted)">${r.note||'—'}</td></tr>`;
   });
-  html += '</tbody>';
-  t.innerHTML = html;
+  html+='</tbody></table></div></div>';
+  area.innerHTML=html;
 }
 
-function buildExpansionTable() {
-  const t = document.getElementById('expansionTable');
-  let html = '<thead><tr>';
-  ['Rank','City','Score','Population','Families w/ Kids','Median Income','Competitors','Notes'].forEach(h => html += `<th>${h}</th>`);
-  html += '</tr></thead><tbody>';
-  EXPANSION.forEach(c => {
-    const rc = c.rank<=1?'rank-1':c.rank<=2?'rank-2':c.rank<=3?'rank-3':'rank-other';
-    const sc = c.score>90?'var(--success)':c.score>85?'var(--gold)':'var(--warning)';
-    const cc = c.competitors<=1?'var(--success)':c.competitors<=2?'var(--warning)':'var(--danger)';
-    html += `<tr>
-      <td><span class="rank-badge ${rc}">#${c.rank}</span></td>
-      <td style="font-weight:600">${c.city}</td>
-      <td><div class="score-bar"><div class="score-track"><div class="score-fill" style="width:${c.score}%;background:${sc}"></div></div><span style="font-weight:600">${c.score}</span></div></td>
-      <td style="color:var(--muted)">${c.pop}</td>
-      <td>${c.families}</td>
-      <td style="color:var(--success)">${c.income}</td>
-      <td style="color:${cc}">${c.competitors}</td>
-      <td style="color:var(--muted);font-size:12px">${c.notes}</td></tr>`;
-  });
-  html += '</tbody>';
-  t.innerHTML = html;
+function buildTomorrow(d){
+  const area=$('forecastArea');
+  const morning=Math.round(d.visitors*.30),afternoon=Math.round(d.visitors*.45),evening=Math.round(d.visitors*.25);
+  const badgeCls=uploaded?'badge-mix':'badge-ind';
+  const badgeTxt=uploaded?'Based on your data + industry':'Based on industry benchmarks';
+
+  let html=`<div class="tomorrow-card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:-20px"><span class="badge ${badgeCls}">${badgeTxt}</span></div>
+    <div class="tomorrow-day">${d.day}</div>
+    <div class="tomorrow-visitors">${d.visitors}</div>
+    <div class="tomorrow-visitors-label">expected visitors</div>
+    <div class="tomorrow-weather">🌤 ${d.weather}</div>
+    ${d.note?`<div class="tomorrow-note">📌 ${d.note}</div>`:''}
+    <div class="tomorrow-grid">
+      ${ROLES.map(r=>`<div class="tomorrow-role"><div class="tomorrow-role-count">${roleCount(d.visitors,r.ratio)}</div><div class="tomorrow-role-name">${r.r}</div></div>`).join('')}
+      <div class="tomorrow-role"><div class="tomorrow-role-count" style="color:var(--gold)">${d.staff}</div><div class="tomorrow-role-name">Total Staff</div></div>
+    </div>
+    <div class="tomorrow-hours">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px;text-align:center">Hourly Breakdown</div>
+      <div class="tomorrow-hour-row"><div class="tomorrow-hour-label">Morning 9am-12pm</div><div class="tomorrow-hour-bar"><div class="tomorrow-hour-fill" style="width:30%;background:linear-gradient(90deg,var(--gold),var(--gold)aa)"><span class="tomorrow-hour-val">${morning} visitors</span></div></div></div>
+      <div class="tomorrow-hour-row"><div class="tomorrow-hour-label">Afternoon 12-5pm</div><div class="tomorrow-hour-bar"><div class="tomorrow-hour-fill" style="width:45%;background:linear-gradient(90deg,var(--warning),var(--warning)aa)"><span class="tomorrow-hour-val">${afternoon} visitors</span></div></div></div>
+      <div class="tomorrow-hour-row"><div class="tomorrow-hour-label">Evening 5-9pm</div><div class="tomorrow-hour-bar"><div class="tomorrow-hour-fill" style="width:25%;background:linear-gradient(90deg,var(--success),var(--success)aa)"><span class="tomorrow-hour-val">${evening} visitors</span></div></div></div>
+    </div>
+  </div>`;
+  area.innerHTML=html;
 }
 
-function buildBarChart(el, data, valKey, labelKey, color, height) {
-  const max = Math.max(...data.map(d => d[valKey]));
-  let html = '';
-  data.forEach(d => {
-    const h = (d[valKey] / max) * (height - 40);
-    const label = typeof d[valKey] === 'number' && d[valKey] > 1000 ? '$'+(d[valKey]/1000).toFixed(0)+'K' : d[valKey];
-    html += `<div class="bar-col"><span class="bar-val">${label}</span><div class="bar-fill" style="height:${h}px;background:linear-gradient(180deg,${color},${color}88)"></div><span class="bar-label">${d[labelKey]}</span></div>`;
-  });
-  el.innerHTML = html;
+function buildDemandMetrics(){
+  const sat=FC.find(f=>f.day.startsWith('Sat'));
+  const w7=FC.slice(0,7).reduce((s,r)=>s+r.visitors,0);
+  const peak=FC.reduce((a,b)=>a.visitors>b.visitors?a:b);
+  $('demandMetrics').innerHTML=`
+    <div class="metric"><div class="metric-label">This Saturday</div><div class="metric-value" style="color:var(--gold)">${sat.visitors} visitors</div><div class="metric-sub m-n">You need ${sat.staff} staff</div></div>
+    <div class="metric"><div class="metric-label">Next 7 Days</div><div class="metric-value">${w7.toLocaleString()}</div><div class="metric-sub m-up">+22% vs last week</div></div>
+    <div class="metric"><div class="metric-label">Peak Day</div><div class="metric-value" style="color:var(--warning)">${peak.day}</div><div class="metric-sub m-n">${peak.note||'Highest traffic'}</div></div>`;
 }
 
-function buildRevenueChart() { buildBarChart(document.getElementById('revenueChart'), REVENUE, 'v', 'm', 'var(--gold)', 200); }
-function buildRatingChart() { buildBarChart(document.getElementById('ratingChart'), RATING_WEEKLY, 'v', 'w', 'var(--success)', 160); }
+// BUILD OTHER SECTIONS
+function buildAll(){buildDemandMetrics();buildForecast();buildUpload();buildExp();buildRevChart();buildBench();buildSegs();buildCounties();buildRevs();buildRatChart()}
 
-function buildBenchmarks() {
-  const el = document.getElementById('benchmarks');
-  el.innerHTML = BENCHMARKS.map(b => `<div class="bench-row"><span class="bench-label">${b.label}</span><div class="bench-right"><span class="bench-yours">${b.yours}</span><span class="bench-industry">Industry: ${b.bench}</span><span class="bench-status">On track</span></div></div>`).join('');
+function buildExp(){
+  let h='<thead><tr>';['Rank','City','Score','Pop','Families','Income','Competitors','Notes'].forEach(x=>h+=`<th>${x}</th>`);
+  h+='</tr></thead><tbody>';
+  EXP.forEach(c=>{const rc=c.rank<=1?'r1':c.rank<=2?'r2':c.rank<=3?'r3':'ro';const sc=c.score>90?'var(--success)':c.score>85?'var(--gold)':'var(--warning)';const cc=c.comp<=1?'var(--success)':c.comp<=2?'var(--warning)':'var(--danger)';
+  h+=`<tr><td><span class="rank-badge ${rc}">#${c.rank}</span></td><td style="font-weight:600">${c.city}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:60px;height:6px;border-radius:3px;background:var(--border)"><div style="width:${c.score}%;height:100%;border-radius:3px;background:${sc}"></div></div><span style="font-weight:600">${c.score}</span></div></td><td style="color:var(--muted)">${c.pop}</td><td>${c.fam}</td><td style="color:var(--success)">${c.inc}</td><td style="color:${cc}">${c.comp}</td><td style="color:var(--muted);font-size:12px">${c.notes}</td></tr>`});
+  h+='</tbody>';$('expTable').innerHTML=h;
 }
 
-function buildSegments() {
-  const el = document.getElementById('segmentBars');
-  el.innerHTML = SEGMENTS.map(s => `<div class="seg-row"><div class="seg-name">${s.name}</div><div class="seg-track"><div class="seg-fill" style="width:${s.pct}%;background:linear-gradient(90deg,${s.color},${s.color}aa)"><span class="seg-pct">${s.pct}%</span></div></div><div class="seg-desc">${s.desc}</div></div>`).join('');
+function buildBarChart(el,data,vk,lk,color,ht){const mx=Math.max(...data.map(d=>d[vk]));let h='';data.forEach(d=>{const bh=(d[vk]/mx)*(ht-40);const lbl=d[vk]>1000?'$'+(d[vk]/1000).toFixed(0)+'K':d[vk];h+=`<div class="bar-col"><span style="font-size:10px;color:var(--muted)">${lbl}</span><div style="width:100%;max-width:48px;height:${bh}px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,${color},${color}88);min-height:4px"></div><span style="font-size:10px;color:var(--muted);white-space:nowrap">${d[lk]}</span></div>`});el.innerHTML=h}
+function buildRevChart(){buildBarChart($('revChart'),REV,'v','m','var(--gold)',200)}
+function buildRatChart(){buildBarChart($('ratChart'),RWKLY,'v','w','var(--success)',160)}
+
+function buildBench(){$('benchmarks').innerHTML=BENCH.map(b=>`<div class="bench-row"><span style="font-size:13px">${b.l}</span><div class="bench-r"><span style="color:var(--gold);font-weight:600;font-size:13px">${b.y}</span><span style="color:var(--muted);font-size:12px">Industry: ${b.b}</span><span class="bench-s">On track</span></div></div>`).join('')}
+function buildSegs(){$('segBars').innerHTML=SEGS.map(s=>`<div class="seg-row"><div class="seg-name">${s.n}</div><div class="seg-track"><div class="seg-fill" style="width:${s.p}%;background:linear-gradient(90deg,${s.c},${s.c}aa)"><span class="seg-pct">${s.p}%</span></div></div><div class="seg-desc">${s.d}</div></div>`).join('')}
+function buildCounties(){$('counties').innerHTML=CNTY.map(c=>`<div class="county-card"><div style="font-size:14px;font-weight:600">${c.n}</div><div style="font-size:12px;color:var(--muted);margin-top:6px">Pop: ${c.p}</div><div style="font-size:12px;color:var(--muted)">Families w/ kids: ${c.f}</div><div style="font-size:12px;color:var(--gold)">Drive: ${c.d}</div></div>`).join('')}
+function buildRevs(){$('posRev').innerHTML=RPOS.map(r=>`<div class="sent-item"><span style="color:var(--success)">+</span> ${r}</div>`).join('');$('negRev').innerHTML=RNEG.map(r=>`<div class="sent-item"><span style="color:var(--danger)">−</span> ${r}</div>`).join('')}
+
+// UPLOAD
+function buildUpload(){$('uploadArea').innerHTML=`<div class="upload-zone" onclick="document.getElementById('fileIn').click()"><input type="file" id="fileIn" accept=".csv,.xlsx" style="display:none" onchange="doUpload()"><div style="font-size:32px;margin-bottom:8px">📁</div><div style="font-size:14px">Drop CSV file here or click to browse</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Accepts attendance, bookings, and party reports from ROLLER</div></div>`}
+function doUpload(){uploaded=true;$('uploadArea').innerHTML=`<div style="padding:16px;border-radius:10px;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.2);display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;color:var(--success);font-weight:600">Upload successful</div><div style="font-size:12px;color:var(--muted);margin-top:2px">roller_export_jun2026.csv — 1,247 rows added</div></div><button onclick="clearUpload()" style="padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:12px">Clear</button></div>`;buildForecast()}
+function clearUpload(){uploaded=false;buildUpload();buildForecast()}
+
+// ==================== AI CHATBOT ====================
+function toggleChat(){const w=$('chatWin'),f=$('chatFab');if(w.classList.contains('open')){w.classList.remove('open');f.style.display='flex'}else{w.classList.add('open');f.style.display='none'}}
+
+function initChat(){
+  chatHistory=[];
+  $('chatMsgs').innerHTML='';
+  addBot("Hey Chase. I'm your Slick City AI assistant. Ask me anything about staffing, forecasts, reviews, expansion, finances — I'll pull from real data to answer.\n\nTry asking something like:");
+  addFollowups(["Do I need extra people Saturday?","What's this month looking like?","What are people complaining about?"]);
 }
 
-function buildCounties() {
-  document.getElementById('countyGrid').innerHTML = COUNTIES.map(c => `<div class="county-card"><div class="county-name">${c.county}</div><div class="county-detail">Population: ${c.pop}</div><div class="county-detail">Families w/ kids: ${c.families}</div><div class="county-drive">Drive: ${c.distance}</div></div>`).join('');
+function addBot(text){const el=$('chatMsgs');const d=document.createElement('div');d.className='chat-msg chat-b';d.textContent=text;el.appendChild(d);el.scrollTop=el.scrollHeight}
+function addUser(text){const el=$('chatMsgs');const d=document.createElement('div');d.className='chat-msg chat-u';d.textContent=text;el.appendChild(d);el.scrollTop=el.scrollHeight}
+
+function addFollowups(questions){
+  const el=$('chatMsgs');
+  const wrap=document.createElement('div');wrap.className='chat-followups';
+  questions.forEach(q=>{const btn=document.createElement('button');btn.className='chat-fu-btn';btn.textContent=q;btn.onclick=()=>{$('chatIn').value=q;sendChat()};wrap.appendChild(btn)});
+  el.appendChild(wrap);el.scrollTop=el.scrollHeight;
 }
 
-function buildReviews() {
-  document.getElementById('posReviews').innerHTML = REVIEWS_POS.map((r,i) => `<div class="sent-item"><span class="sent-pos">+</span> ${r}</div>`).join('');
-  document.getElementById('negReviews').innerHTML = REVIEWS_NEG.map((r,i) => `<div class="sent-item"><span class="sent-neg">−</span> ${r}</div>`).join('');
+function showThinking(){
+  const el=$('chatMsgs');
+  const d=document.createElement('div');d.className='chat-thinking';d.id='thinking';
+  d.innerHTML='Analyzing your data <span class="dots"><span style="--d:0s">.</span><span style="--d:.2s">.</span><span style="--d:.4s">.</span></span>';
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
 }
 
-// ==================== UPLOAD ====================
-function setupUpload() {
-  const zone = document.getElementById('uploadZone');
-  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
-  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
-  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); handleUpload(); });
-}
+async function sendChat(){
+  const input=$('chatIn');
+  const q=input.value.trim();
+  if(!q) return;
 
-function handleUpload() {
-  uploaded = true;
-  document.getElementById('uploadArea').innerHTML = `
-    <div class="upload-success">
-      <div><div class="upload-success-text">Upload successful</div><div class="upload-success-detail">roller_export_jun2026.csv — 1,247 rows added — Just now</div></div>
-      <button onclick="clearUpload()" style="padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:12px">Clear</button>
-    </div>`;
-  document.getElementById('sourceBadge').textContent = 'Based on your data + industry';
-  document.getElementById('sourceBadge').className = 'source-badge source-mixed';
-}
+  addUser(q);
+  input.value='';
+  $('chatSendBtn').disabled=true;
+  showThinking();
 
-function clearUpload() {
-  uploaded = false;
-  document.getElementById('uploadArea').innerHTML = `
-    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput2').click()">
-      <input type="file" id="fileInput2" accept=".csv,.xlsx" style="display:none" onchange="handleUpload()">
-      <div class="upload-icon">📁</div>
-      <div class="upload-text">Drop CSV file here or click to browse</div>
-      <div class="upload-hint">Accepts attendance, bookings, and party reports from ROLLER</div>
-    </div>`;
-  document.getElementById('sourceBadge').textContent = 'Based on industry benchmarks';
-  document.getElementById('sourceBadge').className = 'source-badge source-industry';
-  setupUpload();
-}
+  chatHistory.push({role:'user',content:q});
 
-// ==================== CHATBOT ====================
-function toggleChat() {
-  const w = document.getElementById('chatWindow');
-  const f = document.getElementById('chatFab');
-  if (w.classList.contains('open')) { w.classList.remove('open'); f.style.display = 'flex'; }
-  else { w.classList.add('open'); f.style.display = 'none'; }
-}
-
-function addBotMessage(text) {
-  const el = document.getElementById('chatMessages');
-  el.innerHTML += `<div class="chat-msg chat-msg-bot">${text}</div>`;
-  el.scrollTop = el.scrollHeight;
-}
-
-function addUserMessage(text) {
-  const el = document.getElementById('chatMessages');
-  el.innerHTML += `<div class="chat-msg chat-msg-user">${text}</div>`;
-  el.scrollTop = el.scrollHeight;
-}
-
-function askQuick(btn) {
-  document.getElementById('chatInput').value = btn.textContent;
-  sendChat();
-  document.getElementById('chatQuick').style.display = 'none';
-}
-
-function sendChat() {
-  const input = document.getElementById('chatInput');
-  const q = input.value.trim();
-  if (!q) return;
-  addUserMessage(q);
-  input.value = '';
-  document.getElementById('chatQuick').style.display = 'none';
-
-  // Simulate thinking
-  const el = document.getElementById('chatMessages');
-  el.innerHTML += `<div class="chat-msg chat-msg-thinking" id="thinking">Thinking...</div>`;
-  el.scrollTop = el.scrollHeight;
-
-  setTimeout(() => {
-    document.getElementById('thinking')?.remove();
-    const answer = getAnswer(q);
-    addBotMessage(answer);
-  }, 600 + Math.random() * 800);
-}
-
-// ==================== RULE-BASED CHATBOT ====================
-function getAnswer(q) {
-  const low = q.toLowerCase();
-
-  // Day-specific staffing
-  const dayMatch = low.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b/);
-  const dayMap = {mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun',monday:'Mon',tuesday:'Tue',wednesday:'Wed',thursday:'Thu',friday:'Fri',saturday:'Sat',sunday:'Sun'};
-
-  // STAFFING QUESTIONS
-  if (match(low, ['extra people','need more','staff','enough people','schedule','who should','call in','send home','overstaffed','understaffed','hire','hiring'])) {
-    if (dayMatch) {
-      const dayKey = dayMap[dayMatch[0]];
-      const row = FORECAST.find(f => f.day.startsWith(dayKey));
-      if (row) {
-        const breakdown = ROLES.map(r => `${Math.max(1, Math.round(row.visitors / r.ratio))} ${r.role}`).join(', ');
-        let extra = '';
-        if (row.visitors > 500) extra = `\n\nThat's a heavy day. Make sure you're not short on Court Monitors — they get stretched first when it's busy.`;
-        if (row.note) extra += `\n\nHeads up: ${row.note}.`;
-        return `${row.day}: expecting about ${row.visitors} visitors. You need ${row.staff} staff total.\n\nBreakdown: ${breakdown}.${extra}`;
-      }
-    }
-    if (match(low, ['this weekend','weekend'])) {
-      const fri = FORECAST.find(f => f.day.startsWith('Fri'));
-      const sat = FORECAST.find(f => f.day.startsWith('Sat'));
-      const sun = FORECAST.find(f => f.day.startsWith('Sun'));
-      return `This weekend:\n\nFriday: ${fri.visitors} visitors → ${fri.staff} staff\nSaturday: ${sat.visitors} visitors → ${sat.staff} staff\nSunday: ${sun.visitors} visitors → ${sun.staff} staff\n\nSaturday is the big one. ${sat.note ? sat.note + '.' : ''} Make sure you have full coverage on Court Monitors and Cafe.`;
-    }
-    if (match(low, ['next week','week'])) {
-      const total = FORECAST.slice(0,7).reduce((s,r) => s + r.staff, 0);
-      const peak = FORECAST.slice(0,7).reduce((a,b) => a.visitors > b.visitors ? a : b);
-      return `Next 7 days you need a total of about ${total} staff-days across all roles.\n\nPeak day: ${peak.day} with ${peak.visitors} visitors (${peak.staff} staff). Slowest day looks like ${FORECAST.slice(0,7).reduce((a,b) => a.visitors < b.visitors ? a : b).day} — you could run lean there.`;
-    }
-    if (match(low, ['send home','dead','slow','cut'])) {
-      const slow = FORECAST.filter(f => f.visitors < 300);
-      if (slow.length) {
-        return `Your slowest days coming up: ${slow.map(s => s.day + ' (' + s.visitors + ' visitors)').join(', ')}.\n\nOn those days you can probably run with ${slow[0].staff - 1} instead of ${slow[0].staff}. That saves you roughly $${(14.50 * 6).toFixed(0)} per shift if you cut one person.`;
-      }
-      return `Looking at the forecast, your slowest days are weekday mornings. Tuesdays and Wednesdays under 300 visitors — you could run a skeleton crew of 7 and be fine.`;
-    }
-    if (match(low, ['summer','hire','hiring'])) {
-      return `Summer break started June 2 for Cobb County. You're already in peak season.\n\nBased on the forecast, weekdays are running 270-410 visitors (up from ~200 in school season). If you're not already staffed up, you should bring on 3-4 more part-timers now — especially for Court Monitor and Cafe roles.`;
-    }
-    // General staffing
-    const sat = FORECAST.find(f => f.day.startsWith('Sat'));
-    return `Quick staffing overview:\n\nBusiest upcoming day: ${sat.day} with ${sat.visitors} visitors → ${sat.staff} staff needed.\nSlowest: ${FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b).day} with ${FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b).visitors} visitors → ${FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b).staff} staff.\n\nNeed a specific day? Just ask.`;
-  }
-
-  // WEATHER
-  if (match(low, ['rain','storm','thunder','weather','hot','heat','temperature','cold','forecast'])) {
-    const rainy = FORECAST.filter(f => f.weather.toLowerCase().includes('storm') || f.weather.toLowerCase().includes('shower'));
-    const hot = FORECAST.filter(f => {
-      const temp = parseInt(f.weather.match(/\d+/)?.[0] || 0);
-      return temp >= 93;
+  try{
+    const resp=await fetch('/api/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:chatHistory})
     });
-    if (match(low, ['rain','storm','thunder','shower'])) {
-      if (rainy.length) {
-        return `Rain days coming up: ${rainy.map(r => r.day + ' (' + r.weather + ')').join(', ')}.\n\nHistorically, rain boosts indoor venue traffic by 30-40%. ${rainy[0].day} is forecasted at ${rainy[0].visitors} visitors — higher than a normal ${rainy[0].day.split(' ')[0]}. Staff up, don't staff down.`;
-      }
-      return `No rain in the forecast right now. But when it does rain, expect a 30-40% bump — families look for indoor activities. Keep an eye on the weather tab.`;
+
+    $('thinking')?.remove();
+
+    if(!resp.ok){
+      const err=await resp.json().catch(()=>({}));
+      addBot("Something went wrong. Please try again. "+(err.error||''));
+      $('chatSendBtn').disabled=false;
+      return;
     }
-    if (match(low, ['hot','heat','95','100'])) {
-      return `Extreme heat actually helps you. When it's 95°F+, families want air conditioning. ${hot.length ? 'Coming up: ' + hot.map(h => h.day + ' at ' + h.weather).join(', ') + '.' : 'No extreme heat days in the current forecast.'}\n\nBased on IAAPA benchmarks, indoor entertainment venues see 15-25% higher traffic on days above 93°F.`;
+
+    const data=await resp.json();
+    const reply=data.reply||"I couldn't process that. Try rephrasing your question.";
+
+    chatHistory.push({role:'assistant',content:reply});
+
+    // Split reply to find follow-up suggestions
+    const parts=reply.split(/You might also want to know:|You might also ask:|Follow-up:|Related questions:/i);
+    const mainAnswer=parts[0].trim();
+    addBot(mainAnswer);
+
+    if(parts.length>1){
+      const followupText=parts[1].trim();
+      const followups=followupText.split(/\?/).filter(f=>f.trim().length>5).map(f=>f.trim().replace(/^[-•\d.]\s*/,'')+'?').slice(0,3);
+      if(followups.length) addFollowups(followups);
     }
-    // General weather
-    return `Weather outlook for the next 2 weeks:\n\n${FORECAST.slice(0,7).map(f => f.day + ': ' + f.weather).join('\n')}\n\nKey impact: ${rainy.length ? rainy.length + ' rain days will likely boost traffic.' : 'No rain expected — standard patterns.'} ${hot.length ? hot.length + ' hot days (93°F+) should push families indoors.' : ''}`;
+  }catch(err){
+    $('thinking')?.remove();
+    addBot("Connection error. Check your internet and try again.");
   }
 
-  // REVENUE / FINANCE
-  if (match(low, ['revenue','money','earning','income','sales','how much','making','financial','profit'])) {
-    return `This month: $287,400 in revenue — that's up 17.3% from last month ($245,100).\n\nRevenue per visitor is $28.50. You're trending in the right direction — June is historically the strongest month for indoor parks (IAAPA data).\n\nYear-to-date trend: Jan $185K → Jun $287K, steady climb every month.`;
-  }
-
-  if (match(low, ['labor cost','spending','burning','save','cut cost','payroll','wage','paying'])) {
-    if (match(low, ['save','cut','reduce'])) {
-      const slow = FORECAST.filter(f => f.visitors < 300);
-      const savingsPerShift = 14.50 * 6;
-      const monthlySavings = savingsPerShift * slow.length * 4;
-      return `If you cut one person from each slow weekday shift (days under 300 visitors), you save about $${savingsPerShift.toFixed(0)} per shift.\n\nThat's roughly $${monthlySavings.toFixed(0)}/month based on ${slow.length} slow days per week.\n\nYour labor cost is at 31% of revenue right now — industry range is 28-32%, so you're within bounds. But trimming slow shifts is the easiest win.`;
-    }
-    return `Labor cost: $89,200 this month — 31.0% of revenue.\n\nIndustry benchmark (IAAPA/BLS): 28-32%, so you're right in range.\n\nAvg hourly wage: $14.50 (Metro Atlanta amusement avg is $13.80-$15.20).\nRevenue per employee hour: $42 (industry $38-$48).\n\nYou're not overspending on labor. The question is whether slow weekday shifts are pulling that average down.`;
-  }
-
-  if (match(low, ['refund','return'])) {
-    return `Refunds this month: $3,200 — that's 1.1% of revenue.\n\nIndustry benchmark is 0.5-1.5%, so you're in the normal range. Nothing alarming. If you want to dig deeper, I'd need the ROLLER refund report uploaded to see patterns (time of day, reason codes, etc).`;
-  }
-
-  if (match(low, ['visitor cost','cost per visitor','per visitor','per head'])) {
-    return `Right now your labor cost per visitor is about $8.85 ($89,200 labor / ~10,080 visitors this month).\n\nRevenue per visitor is $28.50, so labor is eating about 31 cents of every dollar. That's healthy for an indoor entertainment venue.`;
-  }
-
-  // REVIEWS / SENTIMENT
-  if (match(low, ['review','rating','sentiment','feedback','complaint','yelp','google review','people saying','trending up','love','hate'])) {
-    if (match(low, ['complaint','negative','hate','bad','wrong','issue','problem'])) {
-      return `Top complaints right now:\n\n1. Wait times on weekends — this is your #1 issue. Saturdays especially.\n2. Food prices — people think the cafe is expensive.\n3. Parking limited — not much you can do short-term.\n4. AC too cold — some parents mention it.\n\nThe wait time issue is the one to focus on. It ties directly to staffing — more Court Monitors = faster throughput on slides.`;
-    }
-    if (match(low, ['trending','up','improving','better'])) {
-      return `Ratings are trending up: 4.1 in mid-May → 4.5 this week.\n\nWhat's driving it: "fun slides," "clean facility," and "friendly staff" are the top positive mentions. Looks like whatever you're doing on cleanliness and staff training is showing up in reviews.`;
-    }
-    return `Current rating: 4.3/5 across 1,847 reviews (Google + Yelp).\n\nSentiment breakdown: 72% positive, 18% neutral, 10% negative.\n\nTop positives: fun slides, clean facility, great for kids, friendly staff.\nTop complaints: weekend wait times, food prices, parking, AC.\n\nOverall trending up — 4.1 two weeks ago to 4.5 this week.`;
-  }
-
-  // EXPANSION
-  if (match(low, ['expansion','new location','expand','new city','open','market','where should'])) {
-    return `Top 5 markets for a new Slick City:\n\n1. Frisco, TX (score 94) — fast-growing, 38% families, $128K income, only 2 competitors\n2. Johns Creek, GA (score 91) — affluent families, almost no indoor entertainment\n3. Gilbert, AZ (score 88) — extreme heat drives demand May-Sep\n4. Murfreesboro, TN (score 85) — low cost of entry, growing fast\n5. Round Rock, TX (score 83) — Austin overflow market\n\nFrisco and Johns Creek are the strongest plays. Both have high family density and low competition.`;
-  }
-
-  // CUSTOMERS / SEGMENTS
-  if (match(low, ['customer','who','segment','demographic','families','birthday','audience','coming','driving','where are'])) {
-    if (match(low, ['birthday','party','parties'])) {
-      return `Birthday parties are 23% of your visitors. They're mostly Saturday/Sunday, groups of 10-25.\n\nThey're your highest-value segment per visit because of package pricing. When you get 3+ birthday bookings on the same Saturday, you need to staff up — each party ties up 1-2 Court Monitors for dedicated supervision.`;
-    }
-    if (match(low, ['where','driving','far','distance','come from'])) {
-      return `Most visitors drive 5-25 miles. Here's the breakdown:\n\nCobb County (5-15 mi): 766K population, 28% families\nDouglas County (8-20 mi): 148K population, 31% families\nFulton County (10-25 mi): 1.07M population, 24% families\nPaulding County (15-30 mi): 175K population, 33% families\n\nYou've got about 148,000 families with kids within driving distance. Paulding has the highest family percentage — might be worth targeting with local ads.`;
-    }
-    return `Your visitors break down like this:\n\n42% Weekend Families — parents with kids 4-12, within 20 miles, Saturday peak\n23% Birthday Parties — pre-booked groups of 10-25, Sat/Sun heavy\n18% Weekday Walk-ins — teens, college students, couples, Tue-Thu\n12% Camp Groups — summer/spring organized groups, weekday mornings\n5% Corporate Events — team building, Friday afternoons\n\nWeekend Families are your bread and butter. Birthday Parties are your highest margin.`;
-  }
-
-  // CAFE / SUPPLIES / SLICK SAUCE
-  if (match(low, ['cafe','food','sauce','slick sauce','supplies','order','reorder','cups','lids','throwing away','waste','menu','sells'])) {
-    if (match(low, ['waste','throwing','slow'])) {
-      return `Based on the demand forecast, your slowest days are Tue-Wed with 240-290 visitors. If your cafe is prepping for 400+ every day, you're definitely wasting food on those days.\n\nI'd recommend scaling cafe prep to the forecast: full prep on Fri-Sun, 60% on Mon/Thu, 40% on Tue/Wed. I'd need your actual cafe sales data (upload from ROLLER) to give you exact numbers.`;
-    }
-    if (match(low, ['sauce','slick sauce'])) {
-      return `Slick Sauce usage scales directly with slide traffic. On a 680-visitor Saturday you'll burn through roughly 2-3x more than a 240-visitor Tuesday.\n\nBased on the 14-day forecast, next week has 2 heavy days (Fri-Sat, 500-680 visitors). Make sure your supply is stocked before Friday. I'd need your actual consumption data to give you a specific reorder date.`;
-    }
-    if (match(low, ['weekend','weekday','sells','popular'])) {
-      return `Without your actual cafe POS data, I can estimate based on visitor volume:\n\nWeekends: 560-680 visitors → high cafe demand, especially during the 12-2pm lunch rush\nWeekdays: 240-340 visitors → lighter traffic, more walk-in snacking\n\nBirthday parties (23% of visitors) usually include food packages, so Saturdays probably spike on party platters and drinks. Upload your cafe sales from ROLLER and I can break this down by item.`;
-    }
-    return `I can help with cafe and supply planning, but I need more data to be specific. Right now I can tell you:\n\nBusy days (500+ visitors): Fri, Sat, Sun — stock up\nSlow days (under 300): Tue, Wed — scale prep down\n\nUpload your ROLLER cafe sales data and I can tell you exactly what sells when, what's being wasted, and when to reorder.`;
-  }
-
-  // BUSY / DEMAND / VOLUME
-  if (match(low, ['busy','busier','slow','slowest','dead','pick up','trend','growing','volume','traffic','busiest','peak','quiet'])) {
-    if (match(low, ['busier this year','compared','year','last year','feel'])) {
-      return `Based on Google Trends, search interest for "Slick City" is up 18% month-over-month. That's a real signal — more people are looking for you.\n\nJune revenue ($287K) is up 17.3% over May ($245K). Whether that's growth or just seasonality is hard to say without last year's data. Upload 12 months of ROLLER history and I can give you a real year-over-year comparison.`;
-    }
-    if (match(low, ['slow','slowest','dead','quiet'])) {
-      const slowest = FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b);
-      return `Slowest upcoming day: ${slowest.day} with only ${slowest.visitors} visitors.\n\nIn general, Tuesday and Wednesday mornings are your dead zones. Based on IAAPA data, indoor entertainment venues typically see their slowest months in September-October after school starts and before holiday season.\n\nNot much you can do about the seasonal dip except run lean and maybe offer weekday specials to pull in homeschool groups or senior activities.`;
-    }
-    if (match(low, ['pick up','summer','start','when does'])) {
-      return `Summer peak is already active — Cobb County broke for summer on June 2.\n\nThe forecast shows weekday traffic jumping to 270-410 visitors (vs ~200 during school). This should hold through mid-August when schools go back.\n\nPro tip from the calendar: teacher workdays and half-days during the school year are surprise traffic days. I'm tracking those for you.`;
-    }
-    if (match(low, ['busiest','peak','biggest'])) {
-      const peak = FORECAST.reduce((a,b) => a.visitors > b.visitors ? a : b);
-      return `Busiest day in the forecast: ${peak.day} with ${peak.visitors} visitors. ${peak.note ? 'Why: ' + peak.note + '.' : ''}\n\nIn general, your peak pattern is: Saturday > Sunday > Friday > Thursday > the rest. Rain days break that pattern and can make any day a peak day.`;
-    }
-    return `Demand overview for the next 2 weeks:\n\nTotal expected visitors: ${FORECAST.reduce((s,r) => s+r.visitors, 0).toLocaleString()}\nBusiest: ${FORECAST.reduce((a,b) => a.visitors > b.visitors ? a : b).day} (${FORECAST.reduce((a,b) => a.visitors > b.visitors ? a : b).visitors})\nSlowest: ${FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b).day} (${FORECAST.reduce((a,b) => a.visitors < b.visitors ? a : b).visitors})\n\nThe weekend Fri-Sun block accounts for about 55% of weekly traffic.`;
-  }
-
-  // SPECIFIC DAY QUESTIONS (catch-all for day names)
-  if (dayMatch) {
-    const dayKey = dayMap[dayMatch[0]];
-    const row = FORECAST.find(f => f.day.startsWith(dayKey));
-    if (row) {
-      return `${row.day}: expecting ${row.visitors} visitors.\nWeather: ${row.weather}\nStaff needed: ${row.staff} total (${staffBreakdown(row.visitors)})\n${row.note ? 'Note: ' + row.note : ''}`;
-    }
-  }
-
-  // SCHOOL / CAMP / BREAK
-  if (match(low, ['school','break','camp','spring break','summer break','district','cobb','teacher workday'])) {
-    return `Cobb County summer break started June 2 — that's your primary driver since most visitors come from Cobb.\n\nOther districts in your radius:\nDouglas County: similar schedule\nFulton County: slightly different dates, usually a week offset\nPaulding County: tracks close to Cobb\n\nWhen Cobb is out but Fulton isn't (or vice versa), you get a partial boost. When all four are out, that's your peak.\n\nSummer camps also start ramping up in late June — those are your weekday morning groups (12% of visitors).`;
-  }
-
-  // HOURS / EXTEND
-  if (match(low, ['hours','extend','stay open','close','open later','worth it'])) {
-    return `Whether extending hours is worth it depends on the marginal visitors you'd gain vs the labor cost.\n\nBased on IAAPA data, the last hour of operation typically sees 40-60% less traffic than peak hours. So if you extend by 1 hour on a Friday:\n\nExtra labor cost: ~$87 (6 staff × $14.50/hr)\nYou'd need at least 3-4 extra visitors at $28.50/visitor to break even.\n\nOn a 540-visitor Friday, that's plausible. On a 240-visitor Tuesday, probably not. I'd test it on Fridays first and check the numbers after 2 weeks.`;
-  }
-
-  // BIRTHDAY / PARTY / BOOKING
-  if (match(low, ['birthday','party','parties','booking','booked','back to back'])) {
-    return `Birthday parties are 23% of your traffic, mostly Saturdays and Sundays.\n\nWhen you get 3+ parties on the same day, you need to watch:\n1. Court Monitor coverage — each party needs dedicated attention\n2. Cafe timing — party food packages stack up during lunch\n3. Slide access — parties can create bottlenecks at popular slides\n\nFor a day with 3+ party bookings on top of normal traffic, add 2-3 extra staff minimum — at least 1 Court Monitor and 1 Cafe.`;
-  }
-
-  // GOOGLE TRENDS / SEARCH
-  if (match(low, ['google','search','interest','trending','search volume'])) {
-    return `Google Trends data shows search interest for "Slick City" is up 18% month-over-month.\n\nRelated rising searches: "indoor park Atlanta," "things to do Austell," "birthday party venues near me."\n\nThis is a leading indicator — search interest typically converts to foot traffic 1-2 weeks later. The upward trend suggests your summer marketing or word-of-mouth is working.`;
-  }
-
-  // UNEXPECTED BUSY
-  if (match(low, ['unexpected','surprised','way busier','what happened','why so busy','why so slow'])) {
-    return `When you get an unexpected spike, it's usually one of these:\n\n1. Weather — a sudden storm pushes families indoors (check the forecast)\n2. School event — teacher workday or early release you didn't know about\n3. Viral moment — someone posted a TikTok or Reel and it blew up\n4. Competitor closure — nearby attraction closed for maintenance\n\nIf it's happening right now, check Google Trends for a spike in "Slick City" searches. If you see one, something went viral. If not, it's probably weather or school-related.`;
-  }
-
-  // DATA SOURCE QUESTION
-  if (match(low, ['where','data come from','source','how do you know','accuracy','based on what'])) {
-    return `My data comes from 7 public sources:\n\n1. NOAA — weather forecasts for Austell, GA\n2. School district calendars — Cobb, Douglas, Fulton, Paulding counties\n3. Google Trends — search interest for Slick City and related terms\n4. US holidays — federal + Georgia state\n5. IAAPA — industry benchmarks for indoor entertainment venues\n6. BLS — labor stats for amusement workers in Metro Atlanta\n7. US Census — demographics for surrounding counties\n\n${uploaded ? "Plus the ROLLER data you uploaded — that makes everything more specific to your venue." : "If you upload your ROLLER data, I can blend your actual numbers with these benchmarks for much sharper answers."}`;
-  }
-
-  // HELP / CAPABILITIES
-  if (match(low, ['help','what can you','what do you','how to use','capabilities'])) {
-    return `I can answer questions about:\n\n📊 Staffing — how many people you need on any given day, by role\n🌦️ Weather impact — how rain, heat, storms affect your traffic\n💰 Finance — revenue, labor costs, benchmarks vs industry\n👥 Customers — who's visiting, where they come from, segments\n⭐ Reviews — what people are saying, trends, complaints\n🗺️ Expansion — best cities for new Slick City locations\n☕ Cafe & Supplies — ordering, waste, Slick Sauce usage\n\nJust ask like you'd ask a coworker. "Do I need extra people Saturday?" works perfectly.`;
-  }
-
-  // GREETING
-  if (match(low, ['hey','hi','hello','what\'s up','sup','yo','good morning','good afternoon'])) {
-    const peak = FORECAST.reduce((a,b) => a.visitors > b.visitors ? a : b);
-    return `Hey Chase. Here's your quick snapshot:\n\nBiggest day coming up: ${peak.day} with ${peak.visitors} expected visitors.\nThis month's revenue: $287K (up 17.3%).\nReview rating: 4.3 and trending up.\n\nWhat do you need help with?`;
-  }
-
-  // FALLBACK
-  return `I don't have enough data to answer that specifically. Here's what I can help with:\n\n• Staffing and scheduling ("do I need extra people Saturday?")\n• Weather impact ("it's supposed to rain, what should I expect?")\n• Revenue and costs ("what's my labor cost per visitor?")\n• Customer segments ("who are our visitors?")\n• Reviews and sentiment ("what are people complaining about?")\n• Expansion markets ("where should we open next?")\n• Cafe and supplies ("are we wasting food on slow days?")\n\nTry asking one of those and I'll pull the numbers for you.`;
-}
-
-function match(text, keywords) {
-  return keywords.some(k => text.includes(k));
+  $('chatSendBtn').disabled=false;
+  $('chatIn').focus();
 }
 </script>
 </body>
